@@ -2,6 +2,11 @@
 
 All notable changes to the **BullModel API Hub & Pricing** extension are documented in this file.
 
+## [1.1.1] - 2026-12-18
+
+### Added
+- Added official studio hero banner (`240+ models. One API.`) to the store listing and GitHub repository README.
+
 ## [1.1.0] - 2026-12-18
 
 ### Added

@@ -2,7 +2,7 @@
   "name": "bullmodel-gateway",
   "displayName": "BullModel API Hub & Pricing",
   "description": "Unified LLM gateway companion for VS Code, Cursor & Windsurf: 1-click setup for Cline, Roo Code, Claude Code & Codex CLI, live 220+ model rates, and $1 token budget simulator.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "publisher": "BullModel",
   "license": "MIT",
   "engines": {
