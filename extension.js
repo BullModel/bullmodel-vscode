@@ -162,7 +162,7 @@ class BullModelHubProvider {
     <div class="btns">
       <button class="btn btn-primary" data-url="https://www.bullmodel.com/console/sign-in?utm_source=vscode&utm_medium=extension">Get API Key</button>
       <button class="btn" data-url="https://www.bullmodel.com/models/?utm_source=vscode&utm_medium=extension">Models</button>
-      <button class="btn" data-url="https://www.bullmodel.com/sillytavern/?utm_source=vscode&utm_medium=extension">Uncensored</button>
+      <button class="btn" data-url="https://www.bullmodel.com/models/?group=uncensored&utm_source=vscode&utm_medium=extension">Uncensored</button>
       <button class="btn" data-url="https://discord.gg/7Ga5FXStjb">Discord ($1)</button>
     </div>
   </div>

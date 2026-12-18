@@ -15,5 +15,5 @@ Unified sidebar companion for **BullModel** ([bullmodel.com](https://www.bullmod
 
 - Console & API Keys: [bullmodel.com/console](https://www.bullmodel.com/console/sign-in?utm_source=vscode&utm_medium=readme)
 - Live Model Directory: [bullmodel.com/models](https://www.bullmodel.com/models/?utm_source=vscode&utm_medium=readme)
-- SillyTavern Uncensored Guide: [bullmodel.com/sillytavern](https://www.bullmodel.com/sillytavern/?utm_source=vscode&utm_medium=readme)
+- Uncensored Models Pool: [bullmodel.com/models?group=uncensored](https://www.bullmodel.com/models/?group=uncensored&utm_source=vscode&utm_medium=readme)
 - Discord Community (`$1` Trial Code): [discord.gg/7Ga5FXStjb](https://discord.gg/7Ga5FXStjb)
