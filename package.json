@@ -1,12 +1,16 @@
 {
   "name": "bullmodel-gateway",
   "displayName": "BullModel API Hub & Pricing",
-  "description": "1-click OpenAI & Anthropic API config generator for Claude Code, Codex CLI, OpenCode, Cline & Roo Code, plus live 244+ model rates and a $1 token calculator.",
-  "version": "1.0.0",
+  "description": "Unified LLM gateway companion for VS Code, Cursor & Windsurf: 1-click setup for Cline, Roo Code, Claude Code & Codex CLI, live 220+ model rates, and $1 token budget simulator.",
+  "version": "1.1.0",
   "publisher": "BullModel",
   "license": "MIT",
   "engines": {
     "vscode": "^1.85.0"
+  },
+  "galleryBanner": {
+    "color": "#0f1115",
+    "theme": "dark"
   },
   "categories": [
     "AI",
@@ -24,14 +28,20 @@
     "anthropic",
     "cline",
     "roo-code",
-    "pricing"
+    "opencode",
+    "pricing",
+    "mcp"
   ],
   "icon": "media/icon.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/BullModel/bullmodel-vscode.git"
   },
+  "bugs": {
+    "url": "https://github.com/BullModel/bullmodel-vscode/issues"
+  },
   "homepage": "https://www.bullmodel.com/?utm_source=vscode&utm_medium=marketplace",
+  "qna": "marketplace",
   "main": "./extension.js",
   "contributes": {
     "viewsContainers": {

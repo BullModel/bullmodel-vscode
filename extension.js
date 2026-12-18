@@ -4,16 +4,16 @@ const vscode = require("vscode");
 const ALLOWED_ORIGINS = new Set(["https://www.bullmodel.com", "https://discord.gg"]);
 
 const FALLBACK_MODELS = [
-  { id: "deepseek-v4.1-flash-1017", name: "DeepSeek V4.1 Flash 1017", prov: "deepseek", in: 0.007892, out: 0.03683, cache: 0.000158, tps: 180.3, unc: false },
-  { id: "deepseek-v4.1-flash-1214", name: "DeepSeek V4.1 Flash 1214", prov: "deepseek", in: 0.017958, out: 0.074822, cache: 0.00036, tps: 243.4, unc: false },
-  { id: "mistral-5-nano", name: "Mistral 5 Nano", prov: "mistral", in: 0.02688, out: 0.0768, cache: 0.0032, tps: null, unc: false },
-  { id: "muse-ember-1.1", name: "Muse Ember 1.1", prov: "other", in: 0.0336, out: 0.168, cache: 0.00096, tps: 1472.8, unc: false },
-  { id: "mistral-5-flash", name: "Mistral 5 Flash", prov: "mistral", in: 0.05376, out: 0.1536, cache: 0.0064, tps: null, unc: false },
-  { id: "deepseek-v4-1-flash-1017-uncensored", name: "DeepSeek V4.1 Flash 1017 Uncensored", prov: "uncensored", in: 0.264, out: 1.056, cache: 0.0066, tps: 243.4, unc: true },
-  { id: "claude-haiku-4.5", name: "Claude Haiku 4.5", prov: "anthropic", in: 0.485298, out: 2.42649, cache: 0.04853, tps: 180.3, unc: false },
-  { id: "abliteration-abliterated-model-large-flash-v2", name: "Abliterated Large Flash v2", prov: "uncensored", in: 1.2, out: 2.4, cache: 0.12, tps: null, unc: true },
-  { id: "claude-opus-4.6", name: "Claude Opus 4.6", prov: "anthropic", in: 1.547992, out: 7.73996, cache: 0.1548, tps: 29.8, unc: false },
-  { id: "gpt-5.2-codex", name: "GPT-5.2 Codex", prov: "openai", in: 2.38, out: 19.04, cache: 0.238, tps: 808.4, unc: false }
+  { id: "deepseek-v4.1-flash-1017", name: "DeepSeek V4.1 Flash 1017", prov: "deepseek", in: 0.033848, out: 0.157506, cache: 0.000677, tps: 243.4, coding: true },
+  { id: "deepseek-v4.1-flash", name: "DeepSeek V4.1 Flash", prov: "deepseek", in: 0.005776, out: 0.023106, cache: 0.000117, tps: 243.4, coding: true },
+  { id: "glm-4.7-flash", name: "GLM 4.7 Flash", prov: "zhipu", in: 0.000485, out: 0.003201, cache: 0.000073, tps: 180.3, coding: false },
+  { id: "qwen3-coder-next", name: "Qwen3 Coder Next", prov: "alibaba", in: 0.0024, out: 0.016, cache: 0.0014, tps: 443.7, coding: true },
+  { id: "claude-haiku-4.5", name: "Claude Haiku 4.5", prov: "anthropic", in: 0.503283, out: 2.516415, cache: 0.050328, tps: 243.4, coding: true },
+  { id: "claude-sonnet-5.5", name: "Claude Sonnet 5.5", prov: "anthropic", in: 1.5184, out: 7.592, cache: 0.07592, tps: 180.3, coding: true },
+  { id: "claude-opus-4.6", name: "Claude Opus 4.6", prov: "anthropic", in: 3.5992, out: 17.996, cache: 0.35992, tps: 29.8, coding: true },
+  { id: "gpt-5.2-codex", name: "GPT-5.2 Codex", prov: "openai", in: 1.4, out: 11.2, cache: 0.14, tps: 808.4, coding: true },
+  { id: "gpt-6.2-sol", name: "GPT-6.2 Sol", prov: "openai", in: 0.0624, out: 0.312, cache: 0.00312, tps: 73.3, coding: true },
+  { id: "nvidia-nemotron-3-nano-30b-a3b", name: "NVIDIA Nemotron 3 Nano 30B", prov: "nvidia", in: 0.000864, out: 0.003456, cache: 0.000173, tps: 1988.1, coding: false }
 ];
 
 async function fetchLiveModels() {
@@ -23,18 +23,16 @@ async function fetchLiveModels() {
     });
     if (!pcRes.ok) return FALLBACK_MODELS;
     const pc = await pcRes.json();
-    const nameMap = new Map();
     const priority = new Map([
       ["deepseek-v4.1-flash-1017", 1],
-      ["deepseek-v4.1-flash-1214", 2],
-      ["muse-ember-1.1", 3],
-      ["mistral-5-flash", 4],
-      ["mistral-5-nano", 5],
-      ["abliteration-abliterated-model-large-flash-v2", 6],
-      ["deepseek-v4-1-flash-1017-uncensored", 7],
-      ["claude-opus-4.6", 8],
-      ["claude-haiku-4.5", 9],
-      ["gpt-5.2-codex", 10]
+      ["claude-sonnet-5.5", 2],
+      ["claude-opus-4.6", 3],
+      ["gpt-5.2-codex", 4],
+      ["qwen3-coder-next", 5],
+      ["claude-haiku-4.5", 6],
+      ["deepseek-v4.1-flash", 7],
+      ["gpt-6.2-sol", 8],
+      ["glm-4.7-flash", 9]
     ]);
     const list = [];
     for (const m of pc.models || []) {
@@ -42,16 +40,18 @@ async function fetchLiveModels() {
       const ourIn = Number(m.ourIn ?? 0);
       const ourOut = Number(m.ourOut ?? 0);
       if (ourIn <= 0 && ourOut <= 0) continue;
+      const isCoding = /(codex|claude-opus|claude-sonnet|claude-haiku|deepseek-v4|qwen3-coder|devstral|gpt-6)/i.test(m.id) &&
+        !/(uncensor|abliterat|heretic|dolphin|role-play)/i.test(m.id);
       list.push({
         id: m.id,
-        name: nameMap.get(m.id) || m.id,
+        name: m.id,
         prov: m.prov || "other",
         in: ourIn,
         out: ourOut,
         cache: m.cacheIn != null ? Number(m.cacheIn) : null,
         tps: m.tps != null ? Number(m.tps) : null,
         disc: m.disc != null ? Number(m.disc) : null,
-        unc: Boolean(m.uncensored) || m.prov === "uncensored" || /(uncensor|abliterat|heretic|dolphin|role-play)/i.test(m.id)
+        coding: isCoding
       });
     }
     list.sort((a, b) => (priority.get(a.id) ?? 999) - (priority.get(b.id) ?? 999) || a.in - b.in);
@@ -87,7 +87,7 @@ class BullModelHubProvider {
             await vscode.env.openExternal(vscode.Uri.parse(u.toString()));
           }
         } catch {
-          // ignore malformed URL
+          // Ignore malformed URLs safely
         }
       } else if (msg.type === "refresh") {
         const models = await fetchLiveModels();
@@ -136,6 +136,9 @@ class BullModelHubProvider {
   .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
   .tab { cursor: pointer; border: 1px solid var(--vscode-panel-border, rgba(128,128,128,.25)); background: transparent; color: var(--vscode-descriptionForeground); padding: 6px; border-radius: 6px; font-weight: 600; }
   .tab.active { background: var(--vscode-button-background); color: var(--vscode-button-foreground); border-color: transparent; }
+  .pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .pill { cursor: pointer; border: 1px solid var(--vscode-panel-border, rgba(128,128,128,.3)); background: transparent; color: var(--vscode-descriptionForeground); padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .pill.active { background: var(--vscode-button-background); color: var(--vscode-button-foreground); border-color: transparent; }
   label { display: block; font-size: 11px; color: var(--vscode-descriptionForeground); margin: 8px 0 4px; font-weight: 600; }
   label:first-child { margin-top: 0; }
   select, input { width: 100%; padding: 6px 8px; border-radius: 5px; border: 1px solid var(--vscode-input-border, rgba(128,128,128,.3)); background: var(--vscode-input-background); color: var(--vscode-input-foreground); }
@@ -151,18 +154,18 @@ class BullModelHubProvider {
   <div class="hdr">
     <div class="brand">
       <img src="${iconUri}" alt="BullModel">
-      <div><b>BullModel API Hub</b><small id="subCnt">244+ Models · OpenAI &amp; Anthropic</small></div>
+      <div><b>BullModel API Hub</b><small id="subCnt">Live LLM Gateway · OpenAI &amp; Anthropic</small></div>
     </div>
     <button class="btn" id="btnRefresh" type="button" title="Sync live rates">Sync</button>
   </div>
 
   <div class="card">
-    <div style="font-weight:700">1 Key · 244+ Mainstream &amp; Uncensored Models</div>
-    <div style="font-size:11px;color:var(--vscode-descriptionForeground);margin-top:2px">First deposit +10% bonus ($10+) · $1 Discord trial code</div>
+    <div style="font-weight:700">Unified Gateway · 220+ Live AI Models</div>
+    <div style="font-size:11px;color:var(--vscode-descriptionForeground);margin-top:2px">OpenAI &amp; Anthropic protocols · Prefix cache discounts</div>
     <div class="btns">
       <button class="btn btn-primary" data-url="https://www.bullmodel.com/console/sign-in?utm_source=vscode&utm_medium=extension">Get API Key</button>
       <button class="btn" data-url="https://www.bullmodel.com/models/?utm_source=vscode&utm_medium=extension">Models</button>
-      <button class="btn" data-url="https://www.bullmodel.com/models/?group=uncensored&utm_source=vscode&utm_medium=extension">Uncensored</button>
+      <button class="btn" data-url="https://www.bullmodel.com/docs/?utm_source=vscode&utm_medium=extension">Docs</button>
       <button class="btn" data-url="https://discord.gg/7Ga5FXStjb">Discord ($1)</button>
     </div>
   </div>
@@ -178,26 +181,34 @@ class BullModelHubProvider {
       <option value="cline">Cline / Roo Code / Kilo Code</option>
       <option value="cc-bash">Claude Code (Bash / macOS / Linux)</option>
       <option value="cc-ps">Claude Code (PowerShell / Windows)</option>
-      <option value="codex">Codex CLI / OpenCode</option>
+      <option value="codex">Codex CLI</option>
+      <option value="opencode">OpenCode</option>
+      <option value="dsh">DeepSeek Harness</option>
       <option value="python">Python OpenAI SDK</option>
     </select>
     <label for="selModel">Model</label>
     <select id="selModel"></select>
-    <label for="inpKey">API Key (optional preview)</label>
+    <label for="inpKey">API Key (local preview only — never saved)</label>
     <input id="inpKey" type="text" placeholder="sk-your-bullmodel-api-key">
     <pre id="codeOut"></pre>
     <div class="btns">
       <button class="btn btn-primary" id="btnCopy" type="button">Copy Config</button>
-      <button class="btn" data-url="https://www.bullmodel.com/docs/?utm_source=vscode&utm_medium=extension" type="button">Open Docs</button>
+      <button class="btn" data-url="https://www.bullmodel.com/docs/?utm_source=vscode&utm_medium=extension" type="button">Agent Docs</button>
     </div>
   </div>
 
   <div id="viewModels" class="hidden">
     <div class="card">
       <label for="inpSearch">Search Models</label>
-      <input id="inpSearch" type="text" placeholder="deepseek, claude, mistral, uncensored...">
+      <input id="inpSearch" type="text" placeholder="deepseek, claude, codex, qwen...">
       <label for="inpBudget">Budget (USD)</label>
       <input id="inpBudget" type="number" min="0.1" step="0.5" value="1">
+      <div class="pills" id="filterPills">
+        <button class="pill active" data-filter="all" type="button">All</button>
+        <button class="pill" data-filter="coding" type="button">Coding</button>
+        <button class="pill" data-filter="budget" type="button">Ultra-Budget</button>
+        <button class="pill" data-filter="fastest" type="button">Fastest</button>
+      </div>
     </div>
     <div id="mList"></div>
   </div>
@@ -205,11 +216,13 @@ class BullModelHubProvider {
   <script nonce="${nonce}">
     const vscode = acquireVsCodeApi();
     let MODELS = ${initJson};
+    let activeFilter = "all";
 
     const selClient = document.getElementById("selClient");
     const selModel = document.getElementById("selModel");
     const inpKey = document.getElementById("inpKey");
     const codeOut = document.getElementById("codeOut");
+    const btnCopy = document.getElementById("btnCopy");
 
     function fmtUsd(v) {
       if (v == null || v <= 0) return "—";
@@ -218,10 +231,15 @@ class BullModelHubProvider {
       return "$" + v.toFixed(2);
     }
 
+    function fmtTok(millions) {
+      if (!Number.isFinite(millions) || millions <= 0) return "0";
+      return millions >= 1 ? millions.toFixed(1) + "M" : Math.round(millions * 1000) + "K";
+    }
+
     function populateSelect() {
       const prev = selModel.value;
       selModel.innerHTML = "";
-      MODELS.slice(0, 50).forEach((m) => {
+      MODELS.slice(0, 60).forEach((m) => {
         const opt = document.createElement("option");
         opt.value = m.id;
         opt.textContent = m.id + " (" + fmtUsd(m.in) + "/1M)";
@@ -232,7 +250,8 @@ class BullModelHubProvider {
 
     function buildSnippet() {
       const c = selClient.value;
-      const mid = selModel.value || "deepseek-v4.1-flash-1017";
+      const fallbackId = c.startsWith("cc-") ? "claude-sonnet-5.5" : "deepseek-v4.1-flash-1017";
+      const mid = selModel.value || fallbackId;
       const k = inpKey.value.trim() || "sk-your-bullmodel-api-key";
       if (c === "cline") {
         return "API Provider: OpenAI Compatible\\nBase URL: https://api.bullmodel.com/v1\\nAPI Key: " + k + "\\nModel ID: " + mid;
@@ -243,8 +262,11 @@ class BullModelHubProvider {
       if (c === "cc-ps") {
         return '$env:ANTHROPIC_BASE_URL="https://api.bullmodel.com"\\n$env:ANTHROPIC_AUTH_TOKEN="' + k + '"\\n$env:ANTHROPIC_MODEL="' + mid + '"\\nclaude';
       }
-      if (c === "codex") {
+      if (c === "codex" || c === "opencode") {
         return 'export OPENAI_BASE_URL="https://api.bullmodel.com/v1"\\nexport OPENAI_API_KEY="' + k + '"\\n# Model: ' + mid;
+      }
+      if (c === "dsh") {
+        return "- id: llm-pi-ai\\n  config:\\n    provider: openai-completions\\n    baseURL: https://api.bullmodel.com/v1\\n    apiKeyEnv: BULLMODEL_API_KEY\\n    model: " + mid;
       }
       return 'from openai import OpenAI\\nclient = OpenAI(base_url="https://api.bullmodel.com/v1", api_key="' + k + '")\\nprint(client.chat.completions.create(model="' + mid + '", messages=[{"role":"user","content":"Hello!"}]).choices[0].message.content)';
     }
@@ -256,20 +278,39 @@ class BullModelHubProvider {
       const budget = Math.max(0.01, Number(document.getElementById("inpBudget").value) || 1);
       const wrap = document.getElementById("mList");
       wrap.innerHTML = "";
-      MODELS.filter((m) => !q || m.id.toLowerCase().includes(q) || m.name.toLowerCase().includes(q) || m.prov.toLowerCase().includes(q))
-        .slice(0, 50)
-        .forEach((m) => {
-          const avg = ((m.in || 0) + (m.out || 0)) / 2;
-          const tok = avg > 0 ? budget / avg : 0;
-          const est = tok >= 1 ? tok.toFixed(1) + "M" : Math.round(tok * 1000) + "K";
-          const div = document.createElement("div");
-          div.className = "m-item";
-          div.innerHTML = '<div class="m-id"></div><div class="m-meta"></div>';
-          div.querySelector(".m-id").textContent = m.id + (m.unc ? " [Uncensored]" : "");
-          div.querySelector(".m-meta").textContent = "In " + fmtUsd(m.in) + "/1M · Out " + fmtUsd(m.out) + "/1M · $" + budget + " ~" + est + " tok" + (m.tps ? " · " + Math.round(m.tps) + " tok/s" : "");
-          div.addEventListener("click", () => vscode.postMessage({ type: "copy", text: m.id }));
-          wrap.appendChild(div);
+      let items = MODELS.filter((m) => !q || m.id.toLowerCase().includes(q) || m.name.toLowerCase().includes(q) || m.prov.toLowerCase().includes(q));
+      if (activeFilter === "coding") {
+        items = items.filter((m) => m.coding);
+      } else if (activeFilter === "budget") {
+        items = [...items].sort((a, b) => a.in - b.in);
+      } else if (activeFilter === "fastest") {
+        items = [...items].filter((m) => (m.tps || 0) > 0).sort((a, b) => (b.tps || 0) - (a.tps || 0));
+      }
+      items.slice(0, 50).forEach((m) => {
+        const avg = ((m.in || 0) + (m.out || 0)) / 2;
+        const stdTok = avg > 0 ? budget / avg : 0;
+        let cachedTxt = "";
+        if (m.cache != null && m.cache > 0) {
+          const per6 = 4 * m.cache + (m.in || 0) + (m.out || 0);
+          if (per6 > 0) cachedTxt = " / ~" + fmtTok((budget / per6) * 6) + " cached";
+        }
+        const div = document.createElement("div");
+        div.className = "m-item";
+        div.innerHTML = '<div class="m-id"></div><div class="m-meta"></div>';
+        div.querySelector(".m-id").textContent = m.id;
+        div.querySelector(".m-meta").textContent =
+          "In " + fmtUsd(m.in) + " · Out " + fmtUsd(m.out) +
+          (m.cache != null ? " · Cache " + fmtUsd(m.cache) : "") +
+          " · $" + budget + " ~" + fmtTok(stdTok) + cachedTxt +
+          (m.tps ? " · " + Math.round(m.tps) + " tok/s" : "");
+        div.addEventListener("click", () => {
+          vscode.postMessage({ type: "copy", text: m.id });
+          const idEl = div.querySelector(".m-id");
+          idEl.textContent = m.id + " (Copied)";
+          setTimeout(() => { idEl.textContent = m.id; }, 1200);
         });
+        wrap.appendChild(div);
+      });
     }
 
     window.addEventListener("message", (ev) => {
@@ -285,13 +326,26 @@ class BullModelHubProvider {
     document.querySelectorAll("[data-url]").forEach((el) => {
       el.addEventListener("click", () => vscode.postMessage({ type: "open", url: el.getAttribute("data-url") }));
     });
-    document.getElementById("btnCopy").addEventListener("click", () => vscode.postMessage({ type: "copy", text: buildSnippet() }));
+    btnCopy.addEventListener("click", () => {
+      vscode.postMessage({ type: "copy", text: buildSnippet() });
+      const orig = btnCopy.textContent;
+      btnCopy.textContent = "Copied";
+      setTimeout(() => { btnCopy.textContent = orig; }, 1200);
+    });
     document.getElementById("btnRefresh").addEventListener("click", () => vscode.postMessage({ type: "refresh" }));
     selClient.addEventListener("change", renderCode);
     selModel.addEventListener("change", renderCode);
     inpKey.addEventListener("input", renderCode);
     document.getElementById("inpSearch").addEventListener("input", renderList);
     document.getElementById("inpBudget").addEventListener("input", renderList);
+    document.querySelectorAll("#filterPills .pill").forEach((p) => {
+      p.addEventListener("click", () => {
+        document.querySelectorAll("#filterPills .pill").forEach((x) => x.classList.remove("active"));
+        p.classList.add("active");
+        activeFilter = p.getAttribute("data-filter") || "all";
+        renderList();
+      });
+    });
     document.getElementById("tabSetup").addEventListener("click", () => {
       document.getElementById("tabSetup").classList.add("active");
       document.getElementById("tabModels").classList.remove("active");

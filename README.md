@@ -1,19 +1,58 @@
-# BullModel API Hub & Pricing for VS Code / Cursor / Windsurf
+# BullModel API Hub & Pricing (`bullmodel-gateway`)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![VS Code >= 1.85](https://img.shields.io/badge/VS%20Code-%3E%3D1.85-007ACC.svg)](package.json)
+[![Zero Telemetry](https://img.shields.io/badge/Telemetry-None-success.svg)](#security--privacy)
 
-Unified sidebar companion for **BullModel** ([bullmodel.com](https://www.bullmodel.com/?utm_source=vscode&utm_medium=readme)) inside VS Code, Cursor, Windsurf, and OpenVSX-compatible editors.
+Unified sidebar companion for **BullModel** ([bullmodel.com](https://www.bullmodel.com/?utm_source=vscode&utm_medium=readme)) inside **VS Code**, **Cursor**, **Windsurf**, and OpenVSX-compatible editors. Generate ready-to-paste configurations for your coding agents, monitor live 1M-token pricing and throughput (`tok/s`), and estimate token runway before running multi-turn agent loops.
 
-## Features
+---
 
-- **1-Click Provider Setup**: Copy ready-to-paste settings for **Cline**, **Roo Code**, **Kilo Code**, **Claude Code**, **Codex CLI**, **OpenCode**, and **Python OpenAI SDK**.
-- **Live 244+ Model Market Rates**: Automatically syncs live in-stock USD rates (per 1M tokens) and measured TPS across Claude, GPT, DeepSeek, Gemini, Mistral, Muse Ember, and 27 Uncensored models.
-- **`$1` Token Budget Calculator**: Check approximate token output per `$1` before running coding loops.
-- **Zero Telemetry / Local Secrets**: Your API key preview stays strictly inside your local webview UI.
+## Key Capabilities
 
-## Quick Links
+### 1. One-Click Coding Agent Configuration
+Switch between tools cleanly without memorizing base URLs or protocol endpoints (`OpenAI /v1` vs. `Anthropic Messages`):
 
-- Console & API Keys: [bullmodel.com/console](https://www.bullmodel.com/console/sign-in?utm_source=vscode&utm_medium=readme)
-- Live Model Directory: [bullmodel.com/models](https://www.bullmodel.com/models/?utm_source=vscode&utm_medium=readme)
-- Uncensored Models Pool: [bullmodel.com/models?group=uncensored](https://www.bullmodel.com/models/?group=uncensored&utm_source=vscode&utm_medium=readme)
-- Discord Community (`$1` Trial Code): [discord.gg/7Ga5FXStjb](https://discord.gg/7Ga5FXStjb)
+- **Cline / Roo Code / Kilo Code**: OpenAI-compatible provider config (`https://api.bullmodel.com/v1`)
+- **Claude Code CLI** (Bash & PowerShell): Anthropic Messages endpoint (`https://api.bullmodel.com`)
+- **Codex CLI & OpenCode**: Standard `OPENAI_BASE_URL` / `OPENAI_API_KEY` environment setup
+- **DeepSeek Harness**: Ready-to-paste `llm-pi-ai` provider block
+- **Python OpenAI SDK**: Drop-in `OpenAI(base_url=...)` client template
+
+### 2. Live Market Rates & Throughput Inspector
+Synchronizes live pricing (`Input`, `Output`, and `Prefix Cache Read` USD per 1M tokens) plus measured throughput (`tok/s`) from BullModel's public catalog (`220+` live models across Anthropic, OpenAI, DeepSeek, Google Gemini, Mistral, and Qwen) with automatic offline fallback.
+
+### 3. `$1` Token Runway & Cache Simulator
+Filter models across **All**, **Coding**, **Budget**, and **Fastest**, enter any USD budget, and inspect estimated standard vs. prefix-cached token capacity before launching long context sessions.
+
+---
+
+## Security & Privacy
+
+- **Zero Telemetry**: No analytics, no IDE workspace inspection, and no outbound request logs.
+- **No Credential Persistence**: Entering an optional `sk-...` key in the **1-Click Setup** preview field only updates the in-memory text snippet; it is never saved to disk, Workspace state, or transmitted externally.
+- **Hardened Webview Sandbox**: Uses per-render cryptographic nonces (`script-src 'nonce-...'`), disables inline external scripts, and enforces an explicit `ALLOWED_ORIGINS` allowlist (`https://www.bullmodel.com`, `https://discord.gg`) before opening external links.
+
+---
+
+## Extension Commands & UI
+
+- **Activity Bar**: Click the **BullModel Hub** icon to open the sidebar view (`bullmodel.hubView`).
+- **Command Palette**: Run `BullModel: Open API Hub & Pricing` (`bullmodel.openHub`).
+
+---
+
+## Requirements
+
+- Visual Studio Code `1.85.0` or higher (or compatible forks including Cursor, Windsurf, and VSCodium).
+- Internet access is optional; live rates fall back cleanly to the bundled model snapshot when offline.
+
+---
+
+## Links & Ecosystem
+
+- **Console & API Keys**: [bullmodel.com/console](https://www.bullmodel.com/console/sign-in?utm_source=vscode&utm_medium=readme)
+- **Live Model Directory**: [bullmodel.com/models](https://www.bullmodel.com/models/?utm_source=vscode&utm_medium=readme)
+- **Developer Documentation**: [bullmodel.com/docs](https://www.bullmodel.com/docs/?utm_source=vscode&utm_medium=readme)
+- **MCP Server Companion**: [BullModel/bullmodel-mcp](https://github.com/BullModel/bullmodel-mcp)
+- **Discord Community (`$1` Trial Code)**: [discord.gg/7Ga5FXStjb](https://discord.gg/7Ga5FXStjb)
