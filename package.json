@@ -1,0 +1,62 @@
+{
+  "name": "bullmodel-gateway",
+  "displayName": "BullModel API Hub & Pricing",
+  "description": "1-click OpenAI & Anthropic API config generator for Claude Code, Codex CLI, OpenCode, Cline & Roo Code, plus live 244+ model rates and a $1 token calculator.",
+  "version": "1.0.0",
+  "publisher": "BullModel",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Other",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "ai",
+    "llm",
+    "api-gateway",
+    "claude-code",
+    "codex",
+    "deepseek",
+    "openai",
+    "anthropic",
+    "cline",
+    "roo-code",
+    "pricing"
+  ],
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BullModel/bullmodel-vscode.git"
+  },
+  "homepage": "https://www.bullmodel.com/?utm_source=vscode&utm_medium=marketplace",
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "bullmodel-sidebar",
+          "title": "BullModel Hub",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "bullmodel-sidebar": [
+        {
+          "type": "webview",
+          "id": "bullmodel.hubView",
+          "name": "API Hub & Pricing"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "bullmodel.openHub",
+        "title": "BullModel: Open API Hub & Pricing"
+      }
+    ]
+  }
+}
