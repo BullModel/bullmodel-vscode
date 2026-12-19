@@ -1,5 +1,7 @@
 # BullModel API Hub & Pricing (`bullmodel-gateway`)
 
+[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/BullModel.bullmodel-gateway?label=VS%20Code%20Marketplace&color=007ACC)](https://marketplace.visualstudio.com/items?itemName=BullModel.bullmodel-gateway)
+[![OpenVSX](https://img.shields.io/open-vsx/v/BullModel/bullmodel-gateway?label=OpenVSX&color=c160ef)](https://open-vsx.org/extension/BullModel/bullmodel-gateway)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![VS Code >= 1.85](https://img.shields.io/badge/VS%20Code-%3E%3D1.85-007ACC.svg)](package.json)
 [![Zero Telemetry](https://img.shields.io/badge/Telemetry-None-success.svg)](#security--privacy)
@@ -7,6 +9,9 @@
 ![BullModel Unified AI Gateway — 240+ Models, One API](https://www.bullmodel.com/share.jpg)
 
 Unified sidebar companion for **BullModel** ([bullmodel.com](https://www.bullmodel.com/?utm_source=vscode&utm_medium=readme)) inside **VS Code**, **Cursor**, **Windsurf**, and OpenVSX-compatible editors. Generate ready-to-paste configurations for your coding agents, monitor live 1M-token pricing and throughput (`tok/s`), and estimate token runway before running multi-turn agent loops.
+
+- **Install in VS Code**: [Visual Studio Code Marketplace (`BullModel.bullmodel-gateway`)](https://marketplace.visualstudio.com/items?itemName=BullModel.bullmodel-gateway)
+- **Install in Cursor / Windsurf / VSCodium**: [OpenVSX Registry (`BullModel/bullmodel-gateway`)](https://open-vsx.org/extension/BullModel/bullmodel-gateway)
 
 ---
 
